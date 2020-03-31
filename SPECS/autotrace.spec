@@ -1,6 +1,6 @@
 Name:           autotrace
 Version:        0.31.1
-Release:        37%{?dist}
+Release:        38%{?dist}
 Summary:        Utility for converting bitmaps to vector graphics
 Group:          Applications/Multimedia
 License:        GPLv2+ and LGPLv2+
@@ -90,6 +90,9 @@ find $RPM_BUILD_ROOT -type f -name "*.a" -exec rm -f {} ';'
 
 
 %changelog
+* Fri Nov 01 2019 Tomas Pelka <tpelka@redhat.com> - 0.31.1-38
+- Resolves: #1765205 rebuild against new IM
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.31.1-37
 - Mass rebuild 2014-01-24
 
