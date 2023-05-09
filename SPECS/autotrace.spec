@@ -1,6 +1,6 @@
 Name:           autotrace
 Version:        0.31.1
-Release:        63%{?dist}
+Release:        65%{?dist}
 Summary:        Utility for converting bitmaps to vector graphics
 License:        GPLv2+ and LGPLv2+
 URL:            http://autotrace.sourceforge.net/
@@ -15,6 +15,8 @@ Patch6:         autotrace-0.31.1-pstoedit-detection-fix.patch
 Patch7:         autotrace-0.31.1-CVE-2016-7392.patch
 Patch8:         autotrace-0.31.1-CVE-2019-19004.patch
 Patch9:         autotrace-0.31.1-CVE-2019-19005.patch
+# Upstream patch
+Patch10:        autotrace-0.31.1-CVE-2022-32323.patch
 
 BuildRequires:  gcc-c++
 %if ! 0%{?rhel}
@@ -68,6 +70,7 @@ This package contains header files and development libraries for autotrace.
 %patch7 -p1 -b .CVE-2016-7392
 %patch8 -p1 -b .CVE-2019-19004
 %patch9 -p1 -b .CVE-2019-19005
+%patch10 -p1 -b .CVE-2022-32323
 autoreconf -ivf
 
 %build
@@ -109,6 +112,14 @@ find $RPM_BUILD_ROOT -type f -name "*.a" -exec rm -f {} ';'
 
 
 %changelog
+* Tue Sep 13 2022 Parag Nemade <pnemade AT redhat DOT com> - 0.31.1-65
+- Resolves: rhbz#2121828 Fix the gating tests by using only local test
+  Upstream testsuite will not work as this package code is very old
+
+* Mon Sep 12 2022 Parag Nemade <pnemade AT redhat DOT com> - 0.31.1-64
+- Resolves: rhbz#2121828
+  CVE-2022-32323 - heap-buffer overflow via the ReadImage() at input-bmp.c
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.31.1-63
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
